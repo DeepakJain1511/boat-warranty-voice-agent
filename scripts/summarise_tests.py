@@ -103,25 +103,33 @@ def main():
             results[item["test"]] = results.get(item["test"], True) and item["passed"]
 
     log = ROOT / "tests" / "test_log.md"
-    head = log.read_text(encoding="utf-8").split("## Runs")[0]
+    head = log.read_text(encoding="utf-8").split("## Runs")[0].split("## Summary")[0]
     table_head = ("| Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | "
                   "What happened | Pass or fail | Fix made |\n|---|---|---|---|---|---|---|---|---|---|")
     passed = sum(results.values())
     happy = sum(1 for i in FINAL if i["test"] == "1" and i["passed"])
     summary = (f"Final regression: {passed} of {len(results)} tests passed in Bolna text chat; the happy path passed "
-               f"{happy} times in a row. **Web-call (voice) tests have not been run.**")
+               f"{happy} times in a row.")
+    voice = json.loads((ROOT / "tests" / "voice_calls.json").read_text(encoding="utf-8"))
+    final_calls = [c for c in voice["calls"] if c["setup"] == "final setup"]
+    summary += (f"\n\n**Web calls on the final setup: {sum(c['passed'] for c in final_calls)} of {len(final_calls)} "
+                "passed** (full booking, angry caller in Hindi, server error). Three earlier web calls, before the "
+                "change of speech to text and model, failed. The booking has passed once by web call, not three "
+                "times in a row, and tests 2, 10 and 12 have not been run by voice.")
+    web = "### Web calls (voice)\n\n{head}\n" + "\n".join(
+        f"| V{n} | {c['test']} | {c['time']} | web call, {c['setup']} | {c['id']} | {c['tools']} | {EXPECTED[c['test']]} | "
+        f"{c['happened']} | {'Pass' if c['passed'] else 'Fail'} | {c['fix']} |"
+        for n, c in enumerate(voice["calls"], 1)) + "\n\n"
     again = ""
     if RECHECK:
         ok = sum(1 for i in RECHECK if i["passed"])
         summary += (f"\n\nSince that regression the greeting, goodbyes, mobile-number handling, language choice, speech "
                     f"to text (now Soniox) and model (now GPT-4.1) have changed. Only {len(RECHECK)} chats were run since: "
-                    f"{ok} passed and {len(RECHECK) - ok} failed while fixing. They are spot checks, not a full re-run. "
-                    "Web calls on the earlier setup showed the agent mishearing numbers and cutting callers off; the new "
-                    "setup has not been tested by voice yet.")
+                    f"{ok} passed and {len(RECHECK) - ok} failed while fixing. They are spot checks, not a full re-run.")
         again = ("### Spot checks after the later changes\n\n{head}\n" + "\n".join(
             row(len(rows) + len(FINAL) + n + 1, i["id"][:8], i["test"], i["passed"], i["happened"], i.get("fix", ""))
             for n, i in enumerate(RECHECK)) + "\n\n")
-    log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n" + again.replace("{head}", table_head)
+    log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n" + web.replace("{head}", table_head) + again.replace("{head}", table_head)
                    + "### Full regression (before these changes)\n\n" + table_head + "\n"
                    + "\n".join(final_rows) + "\n\n### Earlier runs, while fixing the prompt\n\n" + table_head + "\n"
                    + "\n".join(rows) + "\n", encoding="utf-8")
@@ -134,8 +142,9 @@ def main():
              "No pickup at pincode", "Slot not available", "No clear yes at booking", "Five specialist cases",
              "Slow lookup", "Order system error"]
     data = {
-        "headline": (f"{passed} of 13 tests passed in text chat on the earlier setup; only spot checks since. "
-                     "Voice not passed yet"),
+        "headline": (f"{passed} of 13 passed in text chat (earlier version); "
+                     f"{sum(c['passed'] for c in final_calls)} web calls passed on the final version"),
+        "voice_median_ms": voice["median_ms"], "voice_worst_ms": voice["worst_ms"], "voice_turns": voice["turns"],
         "tests": [[str(n), name, "Pass" if results.get(str(n)) else "Fail"] for n, name in enumerate(names, 1)],
         "passed": passed,
         "median_ms": round(statistics.median(times)) if times else 0,

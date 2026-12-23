@@ -267,17 +267,17 @@ text(slide, 0.6, 5.55, 12, 1.3, [
 slide = slide_with_title("Proof", SUMMARY["headline"])
 table(slide, 0.6, 1.7, [0.5, 5.3, 0.9], [["#", "Test", "Result"]] + SUMMARY["tests"], size=12, row_height=0.335)
 text(slide, 7.7, 1.7, 5.1, 5.0, [
-    ("Model reply time (text chat, earlier model)", {"bold": True}),
-    (f"Median {SUMMARY['median_ms']} ms, worst {SUMMARY['worst_ms']} ms to first word, "
-     f"{SUMMARY['turns']} replies", {"after": 16}),
-    ("Voice reply time", {"bold": True}),
-    ("Not reported yet: needs full web calls on the new settings", {"color": BAD, "after": 16}),
+    ("Voice reply time (3 web calls)", {"bold": True}),
+    (f"Median {SUMMARY['voice_median_ms'] / 1000:.1f} s, worst {SUMMARY['voice_worst_ms'] / 1000:.1f} s over "
+     f"{SUMMARY['voice_turns']} replies", {"after": 2}),
+    ("Component estimate: leaves out the pause before replying and tool calls", {"size": 12, "color": MUTED,
+                                                                                "after": 16}),
     ("What failed first, then got fixed", {"bold": True}),
     ("Offered to book before fetching slots", {}),
     ("Asked which product after being told", {}),
     ("Demanded a pincode before raising a ticket", {}),
     ("Did not retry after a server error", {}),
-    ("Misheard numbers on web calls; new listener not yet tested by voice", {}),
+    ("Misheard numbers on web calls: new speech to text", {}),
 ], size=15)
 
 # 8 Business case
@@ -285,17 +285,16 @@ slide = slide_with_title("Business case", "All money figures are estimates until
 table(slide, 0.6, 1.8, [4.6, 2.6, 4.9], [
     ["Per month", "Amount", "Working"],
     ["Cost per call: human", "About \u20b980", "Hourly rate divided by 10 calls"],
-    ["Cost per call: agent, 3 minutes", "About \u20b926", "Bolna's estimate of $0.092 a minute, \u20b992.5 a dollar"],
+    ["Cost per call: agent, 3 minutes", "About \u20b923", "Measured $0.081 a minute, \u20b992.5 a dollar"],
     ["Today: 57,000 human calls", "\u20b945.6 lakh", "57,000 x \u20b980"],
-    ["Agent takes every call", "\u20b914.8 lakh", "57,000 x \u20b926"],
+    ["Agent takes every call", "\u20b913.1 lakh", "57,000 x \u20b923"],
     ["People still handle 30%", "\u20b913.7 lakh", "17,100 x \u20b980"],
-    ["Monthly saving", "About \u20b917 lakh", "45.6 minus 14.8 minus 13.7"],
+    ["Monthly saving", "About \u20b919 lakh", "45.6 minus 13.1 minus 13.7"],
     ["Setup cost", "About \u20b93 lakh", "Estimate: integration and testing"],
-    ["Payback", "Under 1 month", "\u20b93 lakh / \u20b917 lakh"],
+    ["Payback", "Under 1 month", "\u20b93 lakh / \u20b919 lakh"],
 ], size=14, row_height=0.45)
 text(slide, 0.6, 6.15, 12, 0.7, [
-    (f"Measured so far: {SUMMARY['chat_cost_usd']} of model cost per text test chat. Voice cost per call is "
-     "not measured yet.", {}),
+    ("Agent rate measured on 3 web calls ($0.51 for 6.2 minutes). The 3-minute call length is an assumption.", {}),
     ("Sources: hourly rate (MyOperator); exchange rate (Trading Economics, 22 December 2026)",
      {"link": FX, "color": ACCENT, "size": 11}),
 ], size=14)
@@ -309,7 +308,7 @@ table(slide, 0.6, 1.9, [3.3, 6.2, 2.6], [
     ["It invents, or a system fails", "Facts only from the system; one retry, then a ticket", "Tests 3, 12, 13"],
 ], size=16, row_height=0.75)
 text(slide, 0.6, 5.3, 12, 1.3, [
-    "Still open: spoken accents, noisy lines and interruptions have not been tested.",
+    "Still open: only a few web calls so far; accents, noisy lines and interruptions need more testing.",
     "No live transfer: an angry caller waits for a callback instead of reaching a person at once.",
 ], size=17)
 
