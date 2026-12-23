@@ -72,7 +72,7 @@ Prompts: [English](prompt/system_prompt_en.md), [Hindi](prompt/system_prompt_hi.
 
 ## Test results
 
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.** The greeting and goodbyes were reworded after that regression; only 2 chats were re-run on the new wording (happy path and damaged item), both passed.
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.** After that regression the greeting and goodbyes were reworded, and Riya now waits for the whole mobile number and asks if it is complete. Only spot checks were run since (see `tests/test_log.md`). Two web calls showed Riya cutting callers off; the longer pause settings have not been re-tested by voice.
 
 The full log, failures and fixes included, is in [tests/test_log.md](tests/test_log.md).
 
