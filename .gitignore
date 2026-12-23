@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+tools/ready/
+*.pdf
+node_modules/
+__pycache__/
+.claude/
+BUILD.md
+scripts/key_from_pdf.py
+scripts/key_from_clipboard.py
