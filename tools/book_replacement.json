@@ -1,0 +1,26 @@
+{
+  "name": "book_replacement",
+  "description": "Use this only after all three have happened: the caller picked one date and slot listed by get_pickup_slots, you read back the product, issue, date and slot, and the caller then said a clear yes to booking. Never call it after 'let me think', 'maybe', 'okay' on its own, or silence. Read the replacement number back slowly.",
+  "pre_call_message": {
+    "en": "Perfect. I am booking your replacement now.",
+    "hi": "ठीक है, मैं आपका replacement book कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {"type": "string", "description": "Order ID, for example BOAT-482301."},
+      "issue": {"type": "string", "enum": ["no_sound", "not_charging", "bluetooth_pairing", "battery_drain", "physical_damage", "water_damage"], "description": "Same issue value you sent to check_warranty."},
+      "pickup_date": {"type": "string", "description": "Date the caller chose, in YYYY-MM-DD format, for example 2026-12-24."},
+      "slot": {"type": "string", "enum": ["morning", "afternoon", "evening"], "description": "Slot the caller chose: morning, afternoon or evening."}
+    },
+    "required": ["order_id", "issue", "pickup_date", "slot"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {"order_id": "%(order_id)s", "issue": "%(issue)s", "pickup_date": "%(pickup_date)s", "slot": "%(slot)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/replacements",
+    "api_token": "Bearer __MESA_API_KEY__",
+    "headers": {}
+  }
+}

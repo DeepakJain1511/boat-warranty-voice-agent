@@ -1,0 +1,54 @@
+{
+  "name": "raise_ticket",
+  "description": "Use this when a human specialist is needed or you cannot solve the problem (there is no live transfer, a specialist calls back): the caller is angry or asks for a person, the product arrived damaged, the wrong item came, they want a refund, the issue is not covered, or there is no pickup at their pincode. Confirm the summary with the caller first. Needs only the mobile number: never ask for a pincode or verify the caller first. Ask 'Is that right?' once, then call this as soon as they agree.",
+  "pre_call_message": {
+    "en": "I understand. Let me raise this with a specialist right away.",
+    "hi": "मैं समझ सकती हूँ। मैं अभी specialist के लिए ticket बना रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number, digits only."
+      },
+      "reason": {
+        "type": "string",
+        "enum": [
+          "damaged_on_arrival",
+          "wrong_item",
+          "refund_request",
+          "angry_customer",
+          "other"
+        ],
+        "description": "One of: damaged_on_arrival, wrong_item, refund_request, angry_customer, other."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences in English: what the caller said and what you already tried."
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Order ID if known, for example BOAT-482303. Leave empty if not known."
+      }
+    },
+    "required": [
+      "phone",
+      "reason",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s",
+      "reason": "%(reason)s",
+      "summary": "%(summary)s",
+      "order_id": "%(order_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/tickets",
+    "api_token": "Bearer __MESA_API_KEY__",
+    "headers": {}
+  }
+}
