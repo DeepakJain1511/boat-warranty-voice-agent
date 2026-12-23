@@ -78,13 +78,13 @@ The full log, failures and fixes included, is in [tests/test_log.md](tests/test_
 
 ## Latency and cost
 
-Model reply time in text chat: median 471 ms, worst 1211 ms to first token (103 replies). Voice reply time is not measured yet. A voice call is estimated at about ₹17 for 3 minutes. Details and business case: [docs/one_page_note.md](docs/one_page_note.md).
+Model reply time in text chat: median 471 ms, worst 1211 ms to first token (103 replies). Voice reply time is not measured yet. Those times are from the earlier model. A voice call on the current setup is estimated at about ₹26 for 3 minutes. Details and business case: [docs/one_page_note.md](docs/one_page_note.md).
 
 ## Known limits
 
 - Mock data only; the sandbox date is fixed at 23 December 2026.
 - No live transfer to a human. The assignment asks for one; here the agent raises a ticket, reads the callback time and ends the call.
 - Testing was in Bolna text chat only. Speech recognition, accents, noise, interruptions and voice latency are untested.
-- LLM: `gpt-4.1-mini`, which Bolna retires on 31 December 2026. `gpt-5.4-mini` was tried first: it kept asking a question the caller had already answered and once replied twice.
+- LLM: `gpt-4.1`. Speech to text: Soniox `stt-rt-v6`, which ends a turn when the sentence sounds finished. The call opens by asking "English or Hindi?" and changes language only if the caller asks. The 13-test regression ran on the earlier setup (`gpt-4.1-mini`, Sarvam); only spot checks were run since.
 - A caller who is angry, asks for a person, or reports damage, a wrong item or a refund can get a ticket with the mobile number alone, without pincode verification. No order details are read out on that path.
 - After "let me think" or "hmm", the agent can repeat "yes or no?" instead of ending. It books nothing.
