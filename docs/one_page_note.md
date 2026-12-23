@@ -9,7 +9,7 @@
 | Median, model only | 471 ms | 103 | Model time to first token in Bolna text chat, final regression |
 | Worst, model only | 1211 ms | 103 | Same |
 
-The model-only figures leave out speech to text, voice synthesis, tool calls and the 300 ms endpointing wait, so a spoken reply will be slower.
+The model-only figures leave out speech to text, voice synthesis, tool calls and the pause the agent waits before replying (700 ms endpointing plus 900 ms linear delay, raised so callers are not cut off while reading a number), so a spoken reply will be slower.
 
 ## Cost per call
 
