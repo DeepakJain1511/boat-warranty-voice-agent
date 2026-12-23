@@ -20,7 +20,7 @@ def main():
         sys.exit("BOLNA_AGENT_ID in .env does not look like an agent ID.")
     page = ROOT / "site" / "index.html"
     widget = (f'<!-- widget:start -->\n'
-              f'<bolna-widget agent-id="{agent_id}" public-key="{sys.argv[1]}" variant="pill" heading="Talk to Riya" subheading="Warranty help, English or Hindi"></bolna-widget>\n'
+              f'<bolna-widget agent-id="{agent_id}" public-key="{sys.argv[1]}" variant="pill" color="#de2a2a" heading="Talk to Riya" subheading="Warranty help, English or Hindi"></bolna-widget>\n'
               f'<script src="{SCRIPT}" async></script>\n'
               f'<!-- widget:end -->')
     html, count = re.subn(r"<!-- widget:start -->.*?<!-- widget:end -->", lambda _: widget,

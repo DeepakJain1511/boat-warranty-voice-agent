@@ -86,7 +86,7 @@ def main():
         "number_of_words_for_interruption": 2,
         "check_if_user_online": True,
         "trigger_user_online_message_after": 9,
-        "check_user_online_message": {"en": "Are you still there?", "hi": "क्या आप अभी भी line पर हैं?"},
+        "check_user_online_message": {"en": "Are you still with me?", "hi": "क्या आप अभी भी मेरे साथ हैं?"},
         "hangup_after_silence": 20,
         "call_terminate": 480,
         "hangup_after_LLMCall": True,

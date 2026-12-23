@@ -80,6 +80,10 @@ EARLIER = [
 FINAL_FILE = ROOT / "tests" / "final_verdicts.json"
 FINAL = json.loads(FINAL_FILE.read_text(encoding="utf-8")) if FINAL_FILE.exists() else []
 
+# Runs made after the greeting and goodbyes were reworded. Only these two chats were re-run on the new wording.
+RECHECK_FILE = ROOT / "tests" / "wording_recheck.json"
+RECHECK = json.loads(RECHECK_FILE.read_text(encoding="utf-8")) if RECHECK_FILE.exists() else []
+
 
 def row(number, execution_id, test, passed, happened, fix):
     run = RUNS[execution_id]
@@ -106,7 +110,16 @@ def main():
     happy = sum(1 for i in FINAL if i["test"] == "1" and i["passed"])
     summary = (f"Final regression: {passed} of {len(results)} tests passed in Bolna text chat; the happy path passed "
                f"{happy} times in a row. **Web-call (voice) tests have not been run.**")
-    log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n### Final regression\n\n" + table_head + "\n"
+    again = ""
+    if RECHECK:
+        ok = sum(1 for i in RECHECK if i["passed"])
+        summary += (f"\n\nThe greeting and goodbyes were reworded after that regression. Only {len(RECHECK)} chats were "
+                    f"re-run on the new wording and {ok} passed. Hindi was not re-run.")
+        again = ("### After the warmer wording\n\n{head}\n" + "\n".join(
+            row(len(rows) + len(FINAL) + n + 1, i["id"][:8], i["test"], i["passed"], i["happened"], "")
+            for n, i in enumerate(RECHECK)) + "\n\n")
+    log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n" + again.replace("{head}", table_head)
+                   + "### Full regression (before the rewording)\n\n" + table_head + "\n"
                    + "\n".join(final_rows) + "\n\n### Earlier runs, while fixing the prompt\n\n" + table_head + "\n"
                    + "\n".join(rows) + "\n", encoding="utf-8")
 
@@ -118,7 +131,8 @@ def main():
              "No pickup at pincode", "Slot not available", "No clear yes at booking", "Five specialist cases",
              "Slow lookup", "Order system error"]
     data = {
-        "headline": f"{passed} of 13 tests pass in text chat. Voice (web call) tests are not done yet",
+        "headline": (f"{passed} of 13 tests passed in text chat; after a greeting change only {len(RECHECK)} were re-run. "
+                     "Voice calls not tested yet"),
         "tests": [[str(n), name, "Pass" if results.get(str(n)) else "Fail"] for n, name in enumerate(names, 1)],
         "passed": passed,
         "median_ms": round(statistics.median(times)) if times else 0,
