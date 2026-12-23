@@ -72,7 +72,7 @@ Prompts: [English](prompt/system_prompt_en.md), [Hindi](prompt/system_prompt_hi.
 
 ## Test results
 
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.** The greeting and goodbyes were reworded after that regression; only 2 chats were re-run on the new wording (happy path and damaged item), both passed.
 
 The full log, failures and fixes included, is in [tests/test_log.md](tests/test_log.md).
 
