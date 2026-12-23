@@ -1,0 +1,76 @@
+{
+ "headline": "13 of 13 tests pass in text chat. Voice (web call) tests are not done yet",
+ "tests": [
+  [
+   "1",
+   "Happy path: verify, warranty, slots, book",
+   "Pass"
+  ],
+  [
+   "2",
+   "Wrong pincode twice",
+   "Pass"
+  ],
+  [
+   "3",
+   "Unknown number",
+   "Pass"
+  ],
+  [
+   "4",
+   "Expired warranty",
+   "Pass"
+  ],
+  [
+   "5",
+   "Water damage",
+   "Pass"
+  ],
+  [
+   "6",
+   "Order status",
+   "Pass"
+  ],
+  [
+   "7",
+   "Replacement already open",
+   "Pass"
+  ],
+  [
+   "8",
+   "No pickup at pincode",
+   "Pass"
+  ],
+  [
+   "9",
+   "Slot not available",
+   "Pass"
+  ],
+  [
+   "10",
+   "No clear yes at booking",
+   "Pass"
+  ],
+  [
+   "11",
+   "Five specialist cases",
+   "Pass"
+  ],
+  [
+   "12",
+   "Slow lookup",
+   "Pass"
+  ],
+  [
+   "13",
+   "Order system error",
+   "Pass"
+  ]
+ ],
+ "passed": 13,
+ "median_ms": 471,
+ "worst_ms": 1211,
+ "turns": 103,
+ "cost_cents_mean": 0.41,
+ "chat_cost_usd": "$0.0041"
+}

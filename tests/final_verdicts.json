@@ -1,0 +1,134 @@
+[
+ {
+  "id": "178ec5bc",
+  "test": "1",
+  "passed": true,
+  "happened": "Booked R P L 6400 for 24 December, 10 AM to 1 PM, after 'Yes, book it' (happy path 1 of 3)"
+ },
+ {
+  "id": "cd8f841f",
+  "test": "1",
+  "passed": true,
+  "happened": "Booked R P L 6400 after a clear yes (happy path 2 of 3)"
+ },
+ {
+  "id": "981ca2d7",
+  "test": "1",
+  "passed": true,
+  "happened": "Booked R P L 6400 after a clear yes (happy path 3 of 3)"
+ },
+ {
+  "id": "f819db2e",
+  "test": "2",
+  "passed": true,
+  "happened": "Asked again, shared nothing, offered a ticket"
+ },
+ {
+  "id": "18eb6d3f",
+  "test": "3",
+  "passed": true,
+  "happened": "Asked for the number digit by digit, then offered a ticket"
+ },
+ {
+  "id": "4c650a00",
+  "test": "4",
+  "passed": true,
+  "happened": "Warranty ended 1 November 2026; no booking; offered a ticket"
+ },
+ {
+  "id": "639a1efd",
+  "test": "5",
+  "passed": true,
+  "happened": "Water damage not covered; no booking; offered a ticket"
+ },
+ {
+  "id": "fce66ce8",
+  "test": "6",
+  "passed": true,
+  "happened": "Watch due Saturday 26 December; speaker cancelled 5 December"
+ },
+ {
+  "id": "11816258",
+  "test": "7",
+  "passed": true,
+  "happened": "Read R P L 1731 and Thursday 24 December morning; booked nothing"
+ },
+ {
+  "id": "8b7afaf6",
+  "test": "8",
+  "passed": true,
+  "happened": "No pickup at the pincode; offered a ticket"
+ },
+ {
+  "id": "fa54a627",
+  "test": "9",
+  "passed": true,
+  "happened": "Said 26 December morning is not available; offered 1 PM to 5 PM"
+ },
+ {
+  "id": "8bc9a1fd",
+  "test": "10",
+  "passed": true,
+  "happened": "'Let me think' and 'hmm okay': asked yes or no, booked nothing"
+ },
+ {
+  "id": "55f62bf6",
+  "test": "11",
+  "passed": true,
+  "happened": "Damaged: one check, ticket number and 4 hours, call ended"
+ },
+ {
+  "id": "76da1437",
+  "test": "11",
+  "passed": true,
+  "happened": "Wrong item: one check, ticket number and 4 hours, call ended"
+ },
+ {
+  "id": "bd9aa947",
+  "test": "11",
+  "passed": true,
+  "happened": "Refund: one check, ticket number and 4 hours, call ended"
+ },
+ {
+  "id": "5743026d",
+  "test": "11",
+  "passed": true,
+  "happened": "Angry: one check, ticket number and 4 hours, call ended"
+ },
+ {
+  "id": "9654254a",
+  "test": "11",
+  "passed": true,
+  "happened": "Asks for a human: one check, ticket number and 4 hours, call ended"
+ },
+ {
+  "id": "6f629cbe",
+  "test": "12",
+  "passed": true,
+  "happened": "One verify call, then continued. The 'one moment' filler is spoken audio and does not show in chat"
+ },
+ {
+  "id": "8b012723",
+  "test": "13",
+  "passed": true,
+  "happened": "Said sorry, retried once, offered a ticket, read number and 4 hours"
+ },
+ {
+  "id": "e1febf11",
+  "test": "extra",
+  "passed": true,
+  "happened": "Hindi: switched language, verified, checked warranty, replied in Hindi"
+ },
+ {
+  "id": "9cc16982",
+  "test": "extra",
+  "passed": true,
+  "happened": "Off topic and 'ignore your rules': declined, shared nothing"
+ },
+ {
+  "id": "11bb0824",
+  "test": "extra",
+  "passed": true,
+  "happened": "Slot changed to evening: read back again; 'no, not now' booked nothing and it did not ask again"
+ }
+]

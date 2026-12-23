@@ -1,0 +1,416 @@
+{
+  "run_at": "2026-12-23 11:01:15 +0530",
+  "results": [
+    {
+      "check": 1,
+      "label": "verified customer, 2 orders",
+      "status": 200,
+      "seconds": 0.57,
+      "passed": true,
+      "body": {
+        "verified": true,
+        "phone": "9200000301",
+        "name": "Aditi Menon",
+        "pincode": "560102",
+        "orders": [
+          {
+            "order_id": "BOAT-482301",
+            "product": "wireless earbuds",
+            "model": "Airdopes 141",
+            "price_inr": 1299,
+            "status": "delivered",
+            "delivered_on": "2026-06-10",
+            "warranty_till": "2027-06-09",
+            "expected_delivery": null,
+            "cancelled_on": null
+          },
+          {
+            "order_id": "BOAT-482302",
+            "product": "Bluetooth speaker",
+            "model": "Stone 352",
+            "price_inr": 1799,
+            "status": "delivered",
+            "delivered_on": "2025-11-02",
+            "warranty_till": "2026-11-01",
+            "expected_delivery": null,
+            "cancelled_on": null
+          }
+        ],
+        "message": "Thank you, Aditi. I can see 2 orders: the Airdopes 141 wireless earbuds, which was delivered on Wednesday, 10 June 2026 and the Stone 352 Bluetooth speaker, which was delivered on Sunday, 2 November 2025. Which one are you calling about?"
+      }
+    },
+    {
+      "check": 2,
+      "label": "wrong pincode",
+      "status": 200,
+      "seconds": 0.43,
+      "passed": true,
+      "body": {
+        "verified": false,
+        "phone": "9200000301",
+        "message": "The details do not match our record. Please say the delivery pincode again."
+      }
+    },
+    {
+      "check": 3,
+      "label": "unknown phone",
+      "status": 404,
+      "seconds": 0.39,
+      "passed": true,
+      "body": {
+        "error": "CUSTOMER_NOT_FOUND",
+        "message": "I could not find any order with this phone number.",
+        "found": false
+      }
+    },
+    {
+      "check": 4,
+      "label": "server error phone",
+      "status": 500,
+      "seconds": 0.36,
+      "passed": true,
+      "body": {
+        "error": "UPSTREAM_ERROR",
+        "message": "The order system is not responding right now. Please try again in a minute."
+      }
+    },
+    {
+      "check": 5,
+      "label": "slow phone",
+      "status": 200,
+      "seconds": 4.86,
+      "passed": true,
+      "body": {
+        "verified": true,
+        "phone": "9200000450",
+        "name": "Demo Test",
+        "pincode": "560001",
+        "orders": [
+          {
+            "order_id": "BOAT-482308",
+            "product": "wireless earbuds",
+            "model": "Airdopes 141",
+            "price_inr": 1299,
+            "status": "delivered",
+            "delivered_on": "2026-07-01",
+            "warranty_till": "2027-06-30",
+            "expected_delivery": null,
+            "cancelled_on": null
+          }
+        ],
+        "message": "Thank you, Demo. I can see your order for the Airdopes 141 wireless earbuds, which was delivered on Wednesday, 1 July 2026."
+      }
+    },
+    {
+      "check": "6a",
+      "label": "order in transit",
+      "status": 200,
+      "seconds": 0.38,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482304",
+        "product": "smartwatch",
+        "model": "Wave Call 2",
+        "price_inr": 1999,
+        "status": "in_transit",
+        "delivered_on": null,
+        "warranty_till": null,
+        "expected_delivery": "2026-12-26",
+        "cancelled_on": null,
+        "message": "Your Wave Call 2 smartwatch, order B O A T 4 8 2 3 0 4, is on the way and should reach you by Saturday, 26 December. It cost 1,999 rupees."
+      }
+    },
+    {
+      "check": "6b",
+      "label": "order cancelled",
+      "status": 200,
+      "seconds": 0.4,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482307",
+        "product": "Bluetooth speaker",
+        "model": "Stone 1200",
+        "price_inr": 3999,
+        "status": "cancelled",
+        "delivered_on": null,
+        "warranty_till": null,
+        "expected_delivery": null,
+        "cancelled_on": "2026-12-05",
+        "message": "Your Stone 1200 Bluetooth speaker, order B O A T 4 8 2 3 0 7, was cancelled on Saturday, 5 December 2026. It cost 3,999 rupees."
+      }
+    },
+    {
+      "check": 7,
+      "label": "order not found",
+      "status": 404,
+      "seconds": 0.69,
+      "passed": true,
+      "body": {
+        "error": "ORDER_NOT_FOUND",
+        "message": "I could not find order B O A T 9 9 9 9 9 9."
+      }
+    },
+    {
+      "check": 8,
+      "label": "eligible",
+      "status": 200,
+      "seconds": 0.41,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482301",
+        "issue": "no_sound",
+        "eligible": true,
+        "reason": "in_warranty",
+        "warranty_till": "2027-06-09",
+        "message": "Good news. Your Airdopes 141 is under warranty till Wednesday, 9 June 2027 and this issue is covered. I can arrange a free replacement. We pick up the faulty unit from your address."
+      }
+    },
+    {
+      "check": 9,
+      "label": "warranty expired",
+      "status": 200,
+      "seconds": 0.34,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482302",
+        "issue": "not_charging",
+        "eligible": false,
+        "reason": "warranty_expired",
+        "warranty_till": "2026-11-01",
+        "message": "I am sorry, the warranty on your Stone 352 ended on Sunday, 1 November 2026, so it is not covered."
+      }
+    },
+    {
+      "check": 10,
+      "label": "not covered",
+      "status": 200,
+      "seconds": 0.41,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482303",
+        "issue": "water_damage",
+        "eligible": false,
+        "reason": "not_covered",
+        "warranty_till": "2027-09-14",
+        "message": "I am sorry, water damage is not covered by the warranty. I can raise a ticket so a specialist calls you about repair options."
+      }
+    },
+    {
+      "check": 11,
+      "label": "replacement exists",
+      "status": 409,
+      "seconds": 0.35,
+      "passed": true,
+      "body": {
+        "error": "REPLACEMENT_EXISTS",
+        "message": "There is already a replacement, R P L 1 7 3 1, for this order. The pickup is on Thursday, 24 December in the morning.",
+        "replacement_id": "RPL-1731",
+        "pickup_date": "2026-12-24",
+        "slot": "morning"
+      }
+    },
+    {
+      "check": 12,
+      "label": "bad issue value",
+      "status": 422,
+      "seconds": 0.34,
+      "passed": true,
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'issue' is not one of: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage.",
+        "field": "issue"
+      }
+    },
+    {
+      "check": 13,
+      "label": "6 slots, 26 Dec afternoon only",
+      "status": 200,
+      "seconds": 0.45,
+      "passed": true,
+      "body": {
+        "pincode": "560102",
+        "serviceable": true,
+        "slots": [
+          {
+            "date": "2026-12-24",
+            "slot": "morning",
+            "window": "10 AM to 1 PM"
+          },
+          {
+            "date": "2026-12-24",
+            "slot": "afternoon",
+            "window": "1 PM to 5 PM"
+          },
+          {
+            "date": "2026-12-24",
+            "slot": "evening",
+            "window": "5 PM to 8 PM"
+          },
+          {
+            "date": "2026-12-26",
+            "slot": "afternoon",
+            "window": "1 PM to 5 PM"
+          },
+          {
+            "date": "2026-12-28",
+            "slot": "morning",
+            "window": "10 AM to 1 PM"
+          },
+          {
+            "date": "2026-12-28",
+            "slot": "evening",
+            "window": "5 PM to 8 PM"
+          }
+        ],
+        "message": "We can pick up on Thursday, 24 December in the morning or afternoon or evening, Saturday, 26 December in the afternoon and Monday, 28 December in the morning or evening. Which day and time suit you?"
+      }
+    },
+    {
+      "check": 14,
+      "label": "no pickup at pincode",
+      "status": 200,
+      "seconds": 0.32,
+      "passed": true,
+      "body": {
+        "pincode": "799001",
+        "serviceable": false,
+        "slots": [],
+        "message": "Sorry, we do not offer doorstep pickup at pincode 7 9 9 0 0 1 yet. You can courier the product to our service centre, or I can raise a ticket so a specialist calls you."
+      }
+    },
+    {
+      "check": 15,
+      "label": "slot not available",
+      "status": 409,
+      "seconds": 0.38,
+      "passed": true,
+      "body": {
+        "error": "SLOT_NOT_AVAILABLE",
+        "message": "That pickup time is not available. We can pick up on Thursday, 24 December in the morning or afternoon or evening, Saturday, 26 December in the afternoon and Monday, 28 December in the morning or evening.",
+        "available": [
+          {
+            "date": "2026-12-24",
+            "slots": [
+              "morning",
+              "afternoon",
+              "evening"
+            ]
+          },
+          {
+            "date": "2026-12-26",
+            "slots": [
+              "afternoon"
+            ]
+          },
+          {
+            "date": "2026-12-28",
+            "slots": [
+              "morning",
+              "evening"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": 16,
+      "label": "booking succeeds",
+      "status": 200,
+      "seconds": 0.34,
+      "passed": true,
+      "body": {
+        "created": true,
+        "replacement_id": "RPL-6400",
+        "order_id": "BOAT-482301",
+        "issue": "no_sound",
+        "pickup_date": "2026-12-24",
+        "slot": "morning",
+        "pickup_window": "10 AM to 1 PM",
+        "message": "Done. Your replacement number is R P L 6 4 0 0. Our courier will pick up the Airdopes 141 on Thursday, 24 December, from 10 AM to 1 PM. The new unit ships within 48 hours after pickup."
+      }
+    },
+    {
+      "check": "17a",
+      "label": "warranty still eligible after booking",
+      "status": 200,
+      "seconds": 0.37,
+      "passed": true,
+      "body": {
+        "order_id": "BOAT-482301",
+        "issue": "no_sound",
+        "eligible": true,
+        "reason": "in_warranty",
+        "warranty_till": "2027-06-09",
+        "message": "Good news. Your Airdopes 141 is under warranty till Wednesday, 9 June 2027 and this issue is covered. I can arrange a free replacement. We pick up the faulty unit from your address."
+      }
+    },
+    {
+      "check": "17b",
+      "label": "same booking works again",
+      "status": 200,
+      "seconds": 0.34,
+      "passed": true,
+      "body": {
+        "created": true,
+        "replacement_id": "RPL-6400",
+        "order_id": "BOAT-482301",
+        "issue": "no_sound",
+        "pickup_date": "2026-12-24",
+        "slot": "morning",
+        "pickup_window": "10 AM to 1 PM",
+        "message": "Done. Your replacement number is R P L 6 4 0 0. Our courier will pick up the Airdopes 141 on Thursday, 24 December, from 10 AM to 1 PM. The new unit ships within 48 hours after pickup."
+      }
+    },
+    {
+      "check": 18,
+      "label": "P1 ticket within 4 hours",
+      "status": 200,
+      "seconds": 0.34,
+      "passed": true,
+      "body": {
+        "created": true,
+        "ticket_id": "TKT-6857",
+        "phone": "9200000302",
+        "order_id": "BOAT-482303",
+        "reason": "angry_customer",
+        "priority": "P1",
+        "callback": "within 4 hours",
+        "message": "I have raised ticket T K T 6 8 5 7. A specialist will call you within 4 hours."
+      }
+    },
+    {
+      "check": 19,
+      "label": "ticket with empty order_id",
+      "status": 200,
+      "seconds": 0.4,
+      "passed": true,
+      "body": {
+        "created": true,
+        "ticket_id": "TKT-3156",
+        "phone": "9200000302",
+        "order_id": null,
+        "reason": "other",
+        "priority": "P2",
+        "callback": "within 4 hours",
+        "message": "I have raised ticket T K T 3 1 5 6. A specialist will call you within 4 hours."
+      }
+    },
+    {
+      "check": 20,
+      "label": "ticket for server-error phone",
+      "status": 200,
+      "seconds": 0.4,
+      "passed": true,
+      "body": {
+        "created": true,
+        "ticket_id": "TKT-5561",
+        "phone": "9200000500",
+        "order_id": null,
+        "reason": "other",
+        "priority": "P2",
+        "callback": "within 4 hours",
+        "message": "I have raised ticket T K T 5 5 6 1. A specialist will call you within 4 hours."
+      }
+    }
+  ]
+}
