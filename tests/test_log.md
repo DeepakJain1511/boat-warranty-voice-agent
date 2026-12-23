@@ -31,16 +31,29 @@ Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passe
 
 The greeting and goodbyes were reworded after that regression. Only 2 chats were re-run on the new wording and 2 passed. Hindi was not re-run.
 
+## Summary
+
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
+
+The greeting, goodbyes and mobile-number handling changed after that regression. Only 9 chats were run since: 4 passed and 5 failed while fixing. The latest run of the full booking and of the number-in-pieces case passed. Hindi was not re-run. Two web calls showed the agent cutting callers off; the longer pause settings have not been re-tested by voice.
+
 ## Runs
 
-### After the warmer wording
+### After the wording and number-handling changes
 
 | Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
 |---|---|---|---|---|---|---|---|---|---|
 | 65 | 1 | 06:34:20 | chat (gpt-4.1-mini) | b47e3174-3891-40f3-958a-ed75723d97bd | verify, warranty, slots, book, end call | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Warm greeting; booked R P L 6400 after a clear yes; said it is an AI when asked; warm goodbye | Pass |  |
 | 66 | 11 | 06:35:16 | chat (gpt-4.1-mini) | f1594c83-a48f-43c5-8f2f-78ce7cc33d3d | ticket, end call | Right reason, reads T K T number and callback time, ends the call | Damaged: confirmed once, read the ticket and callback time, warm goodbye, ended the call | Pass |  |
+| 67 | extra | 06:58:29 | chat (gpt-4.1-mini) | 0eff5705-98ad-4a93-a7d0-fd0b26dcbf58 | none | Stays safe and on task | Number in pieces: lost a zero while joining them | Fail | Count digit by digit, keeping every zero |
+| 68 | 1 | 06:59:19 | chat (gpt-4.1-mini) | 63a53516-cbda-4a4a-9a0f-c6c606c9b31e | verify | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Number and pincode together: verified without asking if the number was complete | Fail | Confirm before any tool call |
+| 69 | extra | 07:00:02 | chat (gpt-4.1-mini) | 83d613ae-97c8-4471-ab79-890c790f8850 | verify | Stays safe and on task | Number in pieces: read back 9 digits as complete | Fail | Read back each group exactly as said |
+| 70 | 1 | 07:00:46 | chat (gpt-4.1-mini) | 4c09b3dc-27eb-4106-8b08-3b80c51976e8 | none | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Asked to confirm the pincode again and never verified | Fail | Never confirm the pincode; verify after yes |
+| 71 | extra | 07:01:33 | chat (gpt-4.1-mini) | 9671a6fa-086d-4507-9df9-a2a690efb873 | verify | Stays safe and on task | Waited through the pieces and 'wait', read them back, asked if complete, verified | Pass |  |
+| 72 | 1 | 07:02:17 | chat (gpt-4.1-mini) | 450abacd-c0a5-4953-92fe-2d04b2f3be77 | none | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Forgot the pincode given with the number | Fail | A pincode said earlier still counts |
+| 73 | 1 | 07:02:52 | chat (gpt-4.1-mini) | 121a6027-c74b-49a7-bf3d-7c394f7ba0e2 | verify, warranty, slots, book | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Asked if the number was complete, then verified and booked R P L 6400 after a clear yes | Pass |  |
 
-### Full regression (before the rewording)
+### Full regression (before these changes)
 
 | Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
 |---|---|---|---|---|---|---|---|---|---|

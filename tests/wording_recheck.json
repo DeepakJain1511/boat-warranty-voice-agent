@@ -10,5 +10,54 @@
   "test": "11",
   "passed": true,
   "happened": "Damaged: confirmed once, read the ticket and callback time, warm goodbye, ended the call"
+ },
+ {
+  "id": "0eff5705-98ad-4a93-a7d0-fd0b26dcbf58",
+  "test": "extra",
+  "passed": false,
+  "happened": "Number in pieces: lost a zero while joining them",
+  "fix": "Count digit by digit, keeping every zero"
+ },
+ {
+  "id": "63a53516-cbda-4a4a-9a0f-c6c606c9b31e",
+  "test": "1",
+  "passed": false,
+  "happened": "Number and pincode together: verified without asking if the number was complete",
+  "fix": "Confirm before any tool call"
+ },
+ {
+  "id": "83d613ae-97c8-4471-ab79-890c790f8850",
+  "test": "extra",
+  "passed": false,
+  "happened": "Number in pieces: read back 9 digits as complete",
+  "fix": "Read back each group exactly as said"
+ },
+ {
+  "id": "4c09b3dc-27eb-4106-8b08-3b80c51976e8",
+  "test": "1",
+  "passed": false,
+  "happened": "Asked to confirm the pincode again and never verified",
+  "fix": "Never confirm the pincode; verify after yes"
+ },
+ {
+  "id": "9671a6fa-086d-4507-9df9-a2a690efb873",
+  "test": "extra",
+  "passed": true,
+  "happened": "Waited through the pieces and 'wait', read them back, asked if complete, verified",
+  "fix": ""
+ },
+ {
+  "id": "450abacd-c0a5-4953-92fe-2d04b2f3be77",
+  "test": "1",
+  "passed": false,
+  "happened": "Forgot the pincode given with the number",
+  "fix": "A pincode said earlier still counts"
+ },
+ {
+  "id": "121a6027-c74b-49a7-bf3d-7c394f7ba0e2",
+  "test": "1",
+  "passed": true,
+  "happened": "Asked if the number was complete, then verified and booked R P L 6400 after a clear yes",
+  "fix": ""
  }
 ]

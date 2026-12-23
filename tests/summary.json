@@ -1,5 +1,5 @@
 {
- "headline": "13 of 13 tests passed in text chat; after a greeting change only 2 were re-run. Voice calls not tested yet",
+ "headline": "13 of 13 tests passed in text chat before later changes; only spot checks since. Voice not passed yet",
  "tests": [
   [
    "1",

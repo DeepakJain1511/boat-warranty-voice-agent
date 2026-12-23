@@ -1758,5 +1758,205 @@
   "model": [
    "gpt-4.1-mini"
   ]
+ },
+ {
+  "id": "e8777de8-b725-4e72-8288-74c208030de7",
+  "time": "06:58:23",
+  "cost": 0.0,
+  "users": [],
+  "tools": [],
+  "models": [],
+  "ttft": [],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "0eff5705-98ad-4a93-a7d0-fd0b26dcbf58",
+  "time": "06:58:29",
+  "cost": 1.17,
+  "users": [
+   "My mobile number is",
+   "92000",
+   "wait, let me finish",
+   "00",
+   "301",
+   "Yes",
+   "560102",
+   "My Airdopes have no sound"
+  ],
+  "tools": [],
+  "models": [],
+  "ttft": [
+   728.47679,
+   461.68155,
+   475.88627,
+   399.26791,
+   465.73545,
+   403.84363,
+   414.16684,
+   386.22556
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "63a53516-cbda-4a4a-9a0f-c6c606c9b31e",
+  "time": "06:59:19",
+  "cost": 0.31,
+  "users": [
+   "My number is 9200000301 and pincode 560102",
+   "Yes"
+  ],
+  "tools": [
+   "verify_customer"
+  ],
+  "models": [],
+  "ttft": [
+   646.25483,
+   479.99237,
+   414.4972
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "83d613ae-97c8-4471-ab79-890c790f8850",
+  "time": "07:00:02",
+  "cost": 1.05,
+  "users": [
+   "My mobile number is",
+   "92000",
+   "wait, let me finish",
+   "00",
+   "301",
+   "Yes",
+   "560102"
+  ],
+  "tools": [
+   "verify_customer"
+  ],
+  "models": [],
+  "ttft": [
+   456.17394,
+   417.26585,
+   395.45803,
+   570.73299,
+   431.90967,
+   519.64757,
+   672.39544,
+   566.8159
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "4c09b3dc-27eb-4106-8b08-3b80c51976e8",
+  "time": "07:00:46",
+  "cost": 0.46,
+  "users": [
+   "My number is 9200000301 and pincode 560102",
+   "Yes, that is right",
+   "My Airdopes have no sound"
+  ],
+  "tools": [],
+  "models": [],
+  "ttft": [
+   689.60935,
+   394.02607,
+   472.63992
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "9671a6fa-086d-4507-9df9-a2a690efb873",
+  "time": "07:01:33",
+  "cost": 1.09,
+  "users": [
+   "My mobile number is",
+   "92000",
+   "wait, let me finish",
+   "00",
+   "301",
+   "Yes",
+   "560102"
+  ],
+  "tools": [
+   "verify_customer"
+  ],
+  "models": [],
+  "ttft": [
+   496.9778,
+   418.35161,
+   458.1964,
+   415.72394,
+   430.8344,
+   413.3239,
+   592.42243,
+   455.94589
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "450abacd-c0a5-4953-92fe-2d04b2f3be77",
+  "time": "07:02:17",
+  "cost": 0.47,
+  "users": [
+   "My number is 9200000301 and pincode 560102",
+   "Yes, that is right",
+   "My Airdopes have no sound"
+  ],
+  "tools": [],
+  "models": [],
+  "ttft": [
+   639.01034,
+   437.35682,
+   435.34658
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "121a6027-c74b-49a7-bf3d-7c394f7ba0e2",
+  "time": "07:02:52",
+  "cost": 1.09,
+  "users": [
+   "My number is 9200000301 and pincode 560102",
+   "Yes, that is right",
+   "My Airdopes have no sound",
+   "Yes, I want a replacement",
+   "24th December in the morning",
+   "Yes, book it"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty",
+   "get_pickup_slots",
+   "book_replacement"
+  ],
+  "models": [],
+  "ttft": [
+   512.60327,
+   592.81793,
+   389.73622,
+   673.78095,
+   428.12834,
+   583.66443,
+   426.07127,
+   457.13348,
+   526.17786,
+   593.44714
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
  }
 ]
