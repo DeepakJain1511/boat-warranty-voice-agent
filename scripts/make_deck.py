@@ -220,7 +220,7 @@ table(slide, 0.6, 3.6, [3.0, 2.0, 7.1], [
 
 # 5 Call flow
 slide = slide_with_title("Call flow", "One happy path, three edge cases")
-steps = ["Number confirmed,\n+ pincode", "Product and\nproblem", "Warranty\ncheck", "Pickup\nslots",
+steps = ["Language, number\n+ pincode", "Product and\nproblem", "Warranty\ncheck", "Pickup\nslots",
          "Read back:\n\"Shall I book it?\"", "Book: read\nRPL number"]
 for i, label in enumerate(steps):
     left = 0.6 + i * 2.08
@@ -246,8 +246,8 @@ arrow(slide, 5.635, 4.75, 5.635, 5.35)
 
 # 6 Under the hood
 slide = slide_with_title("Under the hood", "Bolna runs the call; the order system stays the source of truth")
-chain = [("Caller\nweb call widget", 0.6), ("Speech to text\nSarvam saaras v4", 3.7),
-         ("LLM + rules\nOpenAI GPT-4.1 mini", 6.8), ("Voice\nSarvam bulbul v3", 9.9)]
+chain = [("Caller\nweb call widget", 0.6), ("Speech to text\nSoniox v6", 3.7),
+         ("LLM + rules\nOpenAI GPT-4.1", 6.8), ("Voice\nSarvam bulbul v3", 9.9)]
 for i, (label, left) in enumerate(chain):
     box(slide, left, 2.0, 2.6, 1.0, label, size=16, bold=True)
     if i:
@@ -260,14 +260,14 @@ for i, name in enumerate(tools):
     box(slide, 0.6 + i * 2.0, 4.55, 1.9, 0.6, name, fill=WHITE, size=11, font=MONO, edge=LINE)
 text(slide, 0.6, 5.55, 12, 1.3, [
     "Handoff: a ticket and a callback. There is no live transfer in this version.",
-    "GPT-4.1 mini is retired on 31 December 2026, so a pilot starts by re-testing on a newer model.",
+    "Riya first asks \"English or Hindi?\" and changes language only if the caller asks.",
 ], size=17)
 
 # 7 Proof
 slide = slide_with_title("Proof", SUMMARY["headline"])
 table(slide, 0.6, 1.7, [0.5, 5.3, 0.9], [["#", "Test", "Result"]] + SUMMARY["tests"], size=12, row_height=0.335)
 text(slide, 7.7, 1.7, 5.1, 5.0, [
-    ("Model reply time (text chat)", {"bold": True}),
+    ("Model reply time (text chat, earlier model)", {"bold": True}),
     (f"Median {SUMMARY['median_ms']} ms, worst {SUMMARY['worst_ms']} ms to first word, "
      f"{SUMMARY['turns']} replies", {"after": 16}),
     ("Voice reply time", {"bold": True}),
@@ -277,7 +277,7 @@ text(slide, 7.7, 1.7, 5.1, 5.0, [
     ("Asked which product after being told", {}),
     ("Demanded a pincode before raising a ticket", {}),
     ("Did not retry after a server error", {}),
-    ("Cut callers off mid-number (web call); fix not yet re-tested by voice", {}),
+    ("Misheard numbers on web calls; new listener not yet tested by voice", {}),
 ], size=15)
 
 # 8 Business case
@@ -285,13 +285,13 @@ slide = slide_with_title("Business case", "All money figures are estimates until
 table(slide, 0.6, 1.8, [4.6, 2.6, 4.9], [
     ["Per month", "Amount", "Working"],
     ["Cost per call: human", "About \u20b980", "Hourly rate divided by 10 calls"],
-    ["Cost per call: agent, 3 minutes", "About \u20b917", "Bolna's quoted $0.06 a minute, \u20b992.5 a dollar"],
+    ["Cost per call: agent, 3 minutes", "About \u20b926", "Bolna's estimate of $0.092 a minute, \u20b992.5 a dollar"],
     ["Today: 57,000 human calls", "\u20b945.6 lakh", "57,000 x \u20b980"],
-    ["Agent takes every call", "\u20b99.7 lakh", "57,000 x \u20b917"],
+    ["Agent takes every call", "\u20b914.8 lakh", "57,000 x \u20b926"],
     ["People still handle 30%", "\u20b913.7 lakh", "17,100 x \u20b980"],
-    ["Monthly saving", "About \u20b922 lakh", "45.6 minus 9.7 minus 13.7"],
+    ["Monthly saving", "About \u20b917 lakh", "45.6 minus 14.8 minus 13.7"],
     ["Setup cost", "About \u20b93 lakh", "Estimate: integration and testing"],
-    ["Payback", "Under 1 month", "\u20b93 lakh / \u20b922 lakh"],
+    ["Payback", "Under 1 month", "\u20b93 lakh / \u20b917 lakh"],
 ], size=14, row_height=0.45)
 text(slide, 0.6, 6.15, 12, 0.7, [
     (f"Measured so far: {SUMMARY['chat_cost_usd']} of model cost per text test chat. Voice cost per call is "
@@ -320,7 +320,7 @@ box(slide, 0.6, 1.9, 12.1, 1.3,
     "with zero wrong bookings.\nNo-go if even one booking is made without a clear yes.", size=20, bold=True, fill=INK, color=WHITE)
 table(slide, 0.6, 3.5, [1.6, 10.5], [
     ["Week", "What happens"],
-    ["1", "Connect the real order system, move to a supported model, re-run all 13 tests by voice"],
+    ["1", "Connect the real order system, re-run all 13 tests by voice"],
     ["2", "Take a small share of warranty calls; review every booking"],
     ["3 to 4", "Raise the share; measure resolution, reply time and cost per call"],
 ], size=15, row_height=0.45)

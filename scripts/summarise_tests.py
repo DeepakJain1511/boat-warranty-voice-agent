@@ -113,11 +113,12 @@ def main():
     again = ""
     if RECHECK:
         ok = sum(1 for i in RECHECK if i["passed"])
-        summary += (f"\n\nThe greeting, goodbyes and mobile-number handling changed after that regression. Only {len(RECHECK)} "
-                    f"chats were run since: {ok} passed and {len(RECHECK) - ok} failed while fixing. The latest run of the "
-                    "full booking and of the number-in-pieces case passed. Hindi was not re-run. Two web calls showed the "
-                    "agent cutting callers off; the longer pause settings have not been re-tested by voice.")
-        again = ("### After the wording and number-handling changes\n\n{head}\n" + "\n".join(
+        summary += (f"\n\nSince that regression the greeting, goodbyes, mobile-number handling, language choice, speech "
+                    f"to text (now Soniox) and model (now GPT-4.1) have changed. Only {len(RECHECK)} chats were run since: "
+                    f"{ok} passed and {len(RECHECK) - ok} failed while fixing. They are spot checks, not a full re-run. "
+                    "Web calls on the earlier setup showed the agent mishearing numbers and cutting callers off; the new "
+                    "setup has not been tested by voice yet.")
+        again = ("### Spot checks after the later changes\n\n{head}\n" + "\n".join(
             row(len(rows) + len(FINAL) + n + 1, i["id"][:8], i["test"], i["passed"], i["happened"], i.get("fix", ""))
             for n, i in enumerate(RECHECK)) + "\n\n")
     log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n" + again.replace("{head}", table_head)
@@ -133,7 +134,7 @@ def main():
              "No pickup at pincode", "Slot not available", "No clear yes at booking", "Five specialist cases",
              "Slow lookup", "Order system error"]
     data = {
-        "headline": (f"{passed} of 13 tests passed in text chat before later changes; only spot checks since. "
+        "headline": (f"{passed} of 13 tests passed in text chat on the earlier setup; only spot checks since. "
                      "Voice not passed yet"),
         "tests": [[str(n), name, "Pass" if results.get(str(n)) else "Fail"] for n, name in enumerate(names, 1)],
         "passed": passed,

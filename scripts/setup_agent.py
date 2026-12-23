@@ -1,7 +1,7 @@
 """Configure the Bolna agent from the files in this repo, through Bolna's API.
 
 Reads BOLNA_API_KEY, BOLNA_AGENT_ID and MESA_API_KEY from .env and never prints them.
-Usage: python scripts/setup_agent.py [--model gpt-4.1-mini]
+Usage: python scripts/setup_agent.py [--model gpt-4.1]
 """
 import argparse
 import json
@@ -13,8 +13,7 @@ import urllib.request
 from envfile import ROOT, require, tls_context
 
 API = "https://api.bolna.ai/v2/agent/"
-# Product names are left out on purpose: in web calls, background noise was being transcribed as "Airdopes" and "Rockerz".
-KEYWORDS = "boAt, pincode"
+KEYWORDS = "boAt, Airdopes, pincode"
 CONTEXT = ("Warranty support calls in India. Callers say a 10-digit mobile number and a 6-digit pincode, "
            "often in small groups with pauses between them.")
 
@@ -64,14 +63,15 @@ def voice(language):
 
 
 def ears(language):
-    return {"provider": "sarvam", "model": "saaras:v4", "language": language, "stream": True,
+    # Soniox ends a turn when the sentence sounds finished, not after a fixed silence, which suits spoken numbers.
+    return {"provider": "soniox", "model": "stt-rt-v6", "language": language, "stream": True,
             "sampling_rate": 16000, "encoding": "linear16", "endpointing": 700, "keywords": KEYWORDS,
             "context": CONTEXT}
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="gpt-4.1-mini")
+    parser.add_argument("--model", default="gpt-4.1")
     parser.add_argument("--provider", default="openai")
     args = parser.parse_args()
 
@@ -89,7 +89,7 @@ def main():
         # Wait longer before replying, so a caller reading out a number is not cut off.
         "incremental_delay": 900,
         "number_of_words_for_interruption": 3,
-        "noise_cancellation_level": 70,
+        "noise_cancellation_level": None,  # web calls already suppress noise; a second filter can clip digits
         "check_if_user_online": True,
         "trigger_user_online_message_after": 15,
         "check_user_online_message": {"en": "Are you still with me?", "hi": "क्या आप अभी भी मेरे साथ हैं?"},
@@ -113,11 +113,14 @@ def main():
     tools_config["multilingual_config"] = {
         "enabled": True,
         "active_language": "en",
+        # Change language only when the caller asks for it, such as answering "English or Hindi?".
+        "language_switch_trigger": "caller_requested",
         "languages": {
             "en": {"transcriber": ears("en"), "synthesizer": voice("en"),
                    "system_prompt": english, "welcome_message": welcome_en, "agent_name": "Riya"},
             "hi": {"transcriber": ears("hi"), "synthesizer": voice("hi"),
-                   "system_prompt": hindi, "welcome_message": welcome_hi, "agent_name": "रिया"},
+                   "system_prompt": hindi, "welcome_message": welcome_hi, "agent_name": "रिया",
+                   "handoff_message": "ज़रूर, हम हिन्दी में बात करेंगे। कृपया अपना registered mobile number बताइए।"},
         },
     }
 
@@ -139,6 +142,7 @@ def main():
     print("llm:", llm.get("provider"), llm.get("model"), llm.get("temperature"), llm.get("max_tokens"), llm.get("reasoning_effort"))
     print("tools:", [t["name"] for t in (tools_config.get("api_tools") or {}).get("tools") or []])
     print("languages:", sorted((multilingual.get("languages") or {})), "enabled:", multilingual.get("enabled"))
+    print("language switching:", multilingual.get("language_switch_trigger"))
     print("transcriber:", tools_config["transcriber"].get("provider"), tools_config["transcriber"].get("model"),
           "endpointing", tools_config["transcriber"].get("endpointing"))
     print("listening:", {k: task["task_config"].get(k) for k in ("incremental_delay", "number_of_words_for_interruption",
