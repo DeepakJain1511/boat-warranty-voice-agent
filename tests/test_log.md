@@ -23,27 +23,24 @@ Zero tolerance: no booking without a clear yes, no order details before verifica
 
 ## Summary
 
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row.
 
-## Summary
+**Web calls on the final setup: 3 of 3 passed** (full booking, angry caller in Hindi, server error). Three earlier web calls, before the change of speech to text and model, failed. The booking has passed once by web call, not three times in a row, and tests 2, 10 and 12 have not been run by voice.
 
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
-
-The greeting and goodbyes were reworded after that regression. Only 2 chats were re-run on the new wording and 2 passed. Hindi was not re-run.
-
-## Summary
-
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
-
-The greeting, goodbyes and mobile-number handling changed after that regression. Only 9 chats were run since: 4 passed and 5 failed while fixing. The latest run of the full booking and of the number-in-pieces case passed. Hindi was not re-run. Two web calls showed the agent cutting callers off; the longer pause settings have not been re-tested by voice.
-
-## Summary
-
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
-
-Since that regression the greeting, goodbyes, mobile-number handling, language choice, speech to text (now Soniox) and model (now GPT-4.1) have changed. Only 16 chats were run since: 10 passed and 6 failed while fixing. They are spot checks, not a full re-run. Web calls on the earlier setup showed the agent mishearing numbers and cutting callers off; the new setup has not been tested by voice yet.
+Since that regression the greeting, goodbyes, mobile-number handling, language choice, speech to text (now Soniox) and model (now GPT-4.1) have changed. Only 16 chats were run since: 10 passed and 6 failed while fixing. They are spot checks, not a full re-run.
 
 ## Runs
+
+### Web calls (voice)
+
+| Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
+|---|---|---|---|---|---|---|---|---|---|
+| V1 | 1 | 06:49:39 | web call, earlier setup | df9abf2e-2e41-4f88-9e88-3058f8b31dc0 | end call | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | No booking. One of the earlier calls where numbers were misheard and the caller was cut off | Fail | Soniox, GPT-4.1, longer pauses, number read-back, language chosen first |
+| V2 | 1 | 06:51:41 | web call, earlier setup | 5fee9e59-bd9f-4243-b433-9c86e6b9ba69 | verify | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | No booking. One of the earlier calls where numbers were misheard and the caller was cut off | Fail | Soniox, GPT-4.1, longer pauses, number read-back, language chosen first |
+| V3 | 1 | 07:09:33 | web call, earlier setup | 3b097933-77d5-4219-903e-49b4b6df3166 | verify, end call | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | No booking. One of the earlier calls where numbers were misheard and the caller was cut off | Fail | Soniox, GPT-4.1, longer pauses, number read-back, language chosen first |
+| V4 | 1 | 07:30:32 | web call, final setup | fd2aab35-52dc-41f7-bbf9-0233ae3c724d | verify, warranty, slots, book, end call | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Heard number and pincode; booked RPL-8968 (24 December, afternoon) after a clear yes | Pass |  |
+| V5 | 11 | 07:33:17 | web call, final setup | c4999bf7-2e22-40d0-9a15-e6d44605ce9d | verify, ticket, end call | Right reason, reads T K T number and callback time, ends the call | Hindi: order status, then angry caller; raised TKT-9966 with a 4-hour callback | Pass |  |
+| V6 | 13 | 07:35:36 | web call, final setup | 51e9822e-485e-4759-9076-dce6640c8070 | verify, verify, ticket, end call | Says sorry, retries once, offers a ticket | Server error: tried twice, offered a ticket, raised TKT-2913 | Pass |  |
 
 ### Spot checks after the later changes
 

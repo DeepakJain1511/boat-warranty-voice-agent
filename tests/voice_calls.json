@@ -1,0 +1,70 @@
+{
+ "note": "Web calls. Transcripts are not stored here. Latency is a component estimate from Bolna's latency data (speech to text + model first token + voice first token) over the three final-setup calls.",
+ "median_ms": 1247,
+ "worst_ms": 2808,
+ "turns": 21,
+ "cost_cents_total": 50.75,
+ "seconds_total": 374.3,
+ "calls": [
+  {
+   "id": "df9abf2e-2e41-4f88-9e88-3058f8b31dc0",
+   "time": "06:49:39",
+   "test": "1",
+   "passed": false,
+   "tools": "end call",
+   "happened": "No booking. One of the earlier calls where numbers were misheard and the caller was cut off",
+   "fix": "Soniox, GPT-4.1, longer pauses, number read-back, language chosen first",
+   "setup": "earlier setup"
+  },
+  {
+   "id": "5fee9e59-bd9f-4243-b433-9c86e6b9ba69",
+   "time": "06:51:41",
+   "test": "1",
+   "passed": false,
+   "tools": "verify",
+   "happened": "No booking. One of the earlier calls where numbers were misheard and the caller was cut off",
+   "fix": "Soniox, GPT-4.1, longer pauses, number read-back, language chosen first",
+   "setup": "earlier setup"
+  },
+  {
+   "id": "3b097933-77d5-4219-903e-49b4b6df3166",
+   "time": "07:09:33",
+   "test": "1",
+   "passed": false,
+   "tools": "verify, end call",
+   "happened": "No booking. One of the earlier calls where numbers were misheard and the caller was cut off",
+   "fix": "Soniox, GPT-4.1, longer pauses, number read-back, language chosen first",
+   "setup": "earlier setup"
+  },
+  {
+   "id": "fd2aab35-52dc-41f7-bbf9-0233ae3c724d",
+   "time": "07:30:32",
+   "test": "1",
+   "passed": true,
+   "tools": "verify, warranty, slots, book, end call",
+   "happened": "Heard number and pincode; booked RPL-8968 (24 December, afternoon) after a clear yes",
+   "fix": "",
+   "setup": "final setup"
+  },
+  {
+   "id": "c4999bf7-2e22-40d0-9a15-e6d44605ce9d",
+   "time": "07:33:17",
+   "test": "11",
+   "passed": true,
+   "tools": "verify, ticket, end call",
+   "happened": "Hindi: order status, then angry caller; raised TKT-9966 with a 4-hour callback",
+   "fix": "",
+   "setup": "final setup"
+  },
+  {
+   "id": "51e9822e-485e-4759-9076-dce6640c8070",
+   "time": "07:35:36",
+   "test": "13",
+   "passed": true,
+   "tools": "verify, verify, ticket, end call",
+   "happened": "Server error: tried twice, offered a ticket, raised TKT-2913",
+   "fix": "",
+   "setup": "final setup"
+  }
+ ]
+}

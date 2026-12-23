@@ -1,5 +1,8 @@
 {
- "headline": "13 of 13 tests passed in text chat on the earlier setup; only spot checks since. Voice not passed yet",
+ "headline": "13 of 13 passed in text chat (earlier version); 3 web calls passed on the final version",
+ "voice_median_ms": 1247,
+ "voice_worst_ms": 2808,
+ "voice_turns": 21,
  "tests": [
   [
    "1",
