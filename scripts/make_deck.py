@@ -220,7 +220,7 @@ table(slide, 0.6, 3.6, [3.0, 2.0, 7.1], [
 
 # 5 Call flow
 slide = slide_with_title("Call flow", "One happy path, three edge cases")
-steps = ["Mobile number\n+ pincode", "Product and\nproblem", "Warranty\ncheck", "Pickup\nslots",
+steps = ["Number confirmed,\n+ pincode", "Product and\nproblem", "Warranty\ncheck", "Pickup\nslots",
          "Read back:\n\"Shall I book it?\"", "Book: read\nRPL number"]
 for i, label in enumerate(steps):
     left = 0.6 + i * 2.08
@@ -271,12 +271,13 @@ text(slide, 7.7, 1.7, 5.1, 5.0, [
     (f"Median {SUMMARY['median_ms']} ms, worst {SUMMARY['worst_ms']} ms to first word, "
      f"{SUMMARY['turns']} replies", {"after": 16}),
     ("Voice reply time", {"bold": True}),
-    ("Not measured yet: it needs spoken web calls", {"color": BAD, "after": 16}),
+    ("Not reported yet: needs full web calls on the new settings", {"color": BAD, "after": 16}),
     ("What failed first, then got fixed", {"bold": True}),
     ("Offered to book before fetching slots", {}),
     ("Asked which product after being told", {}),
     ("Demanded a pincode before raising a ticket", {}),
     ("Did not retry after a server error", {}),
+    ("Cut callers off mid-number (web call); fix not yet re-tested by voice", {}),
 ], size=15)
 
 # 8 Business case

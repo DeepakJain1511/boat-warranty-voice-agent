@@ -13,7 +13,10 @@ import urllib.request
 from envfile import ROOT, require, tls_context
 
 API = "https://api.bolna.ai/v2/agent/"
-KEYWORDS = "boAt, Airdopes, Rockerz, Stone, Wave Call, pincode, warranty"
+# Product names are left out on purpose: in web calls, background noise was being transcribed as "Airdopes" and "Rockerz".
+KEYWORDS = "boAt, pincode"
+CONTEXT = ("Warranty support calls in India. Callers say a 10-digit mobile number and a 6-digit pincode, "
+           "often in small groups with pauses between them.")
 
 
 def redact(text):
@@ -62,7 +65,8 @@ def voice(language):
 
 def ears(language):
     return {"provider": "sarvam", "model": "saaras:v4", "language": language, "stream": True,
-            "sampling_rate": 16000, "encoding": "linear16", "endpointing": 300, "keywords": KEYWORDS}
+            "sampling_rate": 16000, "encoding": "linear16", "endpointing": 700, "keywords": KEYWORDS,
+            "context": CONTEXT}
 
 
 def main():
@@ -82,12 +86,14 @@ def main():
     task = agent["tasks"][0]
     config = task["task_config"]
     config.update({
-        "incremental_delay": 400,
-        "number_of_words_for_interruption": 2,
+        # Wait longer before replying, so a caller reading out a number is not cut off.
+        "incremental_delay": 900,
+        "number_of_words_for_interruption": 3,
+        "noise_cancellation_level": 70,
         "check_if_user_online": True,
-        "trigger_user_online_message_after": 9,
+        "trigger_user_online_message_after": 15,
         "check_user_online_message": {"en": "Are you still with me?", "hi": "क्या आप अभी भी मेरे साथ हैं?"},
-        "hangup_after_silence": 20,
+        "hangup_after_silence": 35,
         "call_terminate": 480,
         "hangup_after_LLMCall": True,
         "call_cancellation_prompt": ending,
@@ -135,6 +141,8 @@ def main():
     print("languages:", sorted((multilingual.get("languages") or {})), "enabled:", multilingual.get("enabled"))
     print("transcriber:", tools_config["transcriber"].get("provider"), tools_config["transcriber"].get("model"),
           "endpointing", tools_config["transcriber"].get("endpointing"))
+    print("listening:", {k: task["task_config"].get(k) for k in ("incremental_delay", "number_of_words_for_interruption",
+          "noise_cancellation_level", "trigger_user_online_message_after", "hangup_after_silence")})
     print("voice:", tools_config["synthesizer"].get("provider"),
           tools_config["synthesizer"].get("provider_config", {}).get("voice_id"))
 

@@ -13,6 +13,9 @@ while True:
 out=[]
 for it in sorted(items,key=lambda x:x.get("created_at") or ""):
     e=runs.get("/executions/"+it["id"],key)
+    # Voice calls can carry a caller's real name and number. This file is public, so only text chats are saved.
+    if e.get("conversation_duration"):
+        continue
     rows=runs.get(f"/executions/{it['id']}/log",key).get("data") or []
     users=[str(r["data"]) for r in rows if r.get("component")=="chat_message" and r.get("type")=="request"]
     models=sorted({str(r.get("model")) for r in rows if r.get("component")=="llm" and r.get("model")})

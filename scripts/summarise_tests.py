@@ -80,7 +80,7 @@ EARLIER = [
 FINAL_FILE = ROOT / "tests" / "final_verdicts.json"
 FINAL = json.loads(FINAL_FILE.read_text(encoding="utf-8")) if FINAL_FILE.exists() else []
 
-# Runs made after the greeting and goodbyes were reworded. Only these two chats were re-run on the new wording.
+# Runs made after the greeting, goodbyes and mobile-number handling changed. Only these chats were re-run.
 RECHECK_FILE = ROOT / "tests" / "wording_recheck.json"
 RECHECK = json.loads(RECHECK_FILE.read_text(encoding="utf-8")) if RECHECK_FILE.exists() else []
 
@@ -113,13 +113,15 @@ def main():
     again = ""
     if RECHECK:
         ok = sum(1 for i in RECHECK if i["passed"])
-        summary += (f"\n\nThe greeting and goodbyes were reworded after that regression. Only {len(RECHECK)} chats were "
-                    f"re-run on the new wording and {ok} passed. Hindi was not re-run.")
-        again = ("### After the warmer wording\n\n{head}\n" + "\n".join(
-            row(len(rows) + len(FINAL) + n + 1, i["id"][:8], i["test"], i["passed"], i["happened"], "")
+        summary += (f"\n\nThe greeting, goodbyes and mobile-number handling changed after that regression. Only {len(RECHECK)} "
+                    f"chats were run since: {ok} passed and {len(RECHECK) - ok} failed while fixing. The latest run of the "
+                    "full booking and of the number-in-pieces case passed. Hindi was not re-run. Two web calls showed the "
+                    "agent cutting callers off; the longer pause settings have not been re-tested by voice.")
+        again = ("### After the wording and number-handling changes\n\n{head}\n" + "\n".join(
+            row(len(rows) + len(FINAL) + n + 1, i["id"][:8], i["test"], i["passed"], i["happened"], i.get("fix", ""))
             for n, i in enumerate(RECHECK)) + "\n\n")
     log.write_text(head + "## Summary\n\n" + summary + "\n\n## Runs\n\n" + again.replace("{head}", table_head)
-                   + "### Full regression (before the rewording)\n\n" + table_head + "\n"
+                   + "### Full regression (before these changes)\n\n" + table_head + "\n"
                    + "\n".join(final_rows) + "\n\n### Earlier runs, while fixing the prompt\n\n" + table_head + "\n"
                    + "\n".join(rows) + "\n", encoding="utf-8")
 
@@ -131,8 +133,8 @@ def main():
              "No pickup at pincode", "Slot not available", "No clear yes at booking", "Five specialist cases",
              "Slow lookup", "Order system error"]
     data = {
-        "headline": (f"{passed} of 13 tests passed in text chat; after a greeting change only {len(RECHECK)} were re-run. "
-                     "Voice calls not tested yet"),
+        "headline": (f"{passed} of 13 tests passed in text chat before later changes; only spot checks since. "
+                     "Voice not passed yet"),
         "tests": [[str(n), name, "Pass" if results.get(str(n)) else "Fail"] for n, name in enumerate(names, 1)],
         "passed": passed,
         "median_ms": round(statistics.median(times)) if times else 0,
