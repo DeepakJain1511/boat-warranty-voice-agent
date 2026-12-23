@@ -16,7 +16,7 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
 SUMMARY = json.loads((ROOT / "tests" / "summary.json").read_text(encoding="utf-8"))
-RECORDING = sys.argv[1] if len(sys.argv) > 1 else ""
+RECORDING = sys.argv[1] if len(sys.argv) > 1 else "https://drive.google.com/file/d/1Z5kLSjJaLcvnWUobSByq4IAbGcNS8hLc/view?usp=sharing"
 
 # Palette and type follow the public boAt (black, red, Metropolis) and Bolna (blue, spectrum, Anek Latin) sites.
 # Metropolis is not available in PowerPoint or Google Slides, so headings use Montserrat, its closest match.
@@ -207,7 +207,7 @@ text(slide, 0.6, 5.4, 12, 1.2, [
 slide = slide_with_title("Live demo", "Open the page, allow the microphone, press the call button")
 text(slide, 0.6, 1.9, 12, 1.6, [
     (DEMO.replace("https://", ""), {"size": 30, "bold": True, "font": HEAD, "color": ACCENT, "link": DEMO}),
-    ("60-second recording: " + (RECORDING or "to be added"),
+    ("60-second recording: " + ("watch on Google Drive" if RECORDING else "to be added"),
      {"size": 20, "link": RECORDING} if RECORDING else {"size": 20, "color": BAD}),
 ])
 table(slide, 0.6, 3.6, [3.0, 2.0, 7.1], [
