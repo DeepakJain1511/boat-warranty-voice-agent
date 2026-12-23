@@ -77,7 +77,7 @@ Prompts: [English](prompt/system_prompt_en.md), [Hindi](prompt/system_prompt_hi.
 - Text chat: 13 of 13 tests passed, happy path 3 times in a row, on the earlier setup. Only spot checks since.
 - Not done: the happy path 3 times in a row by web call, and tests 2, 10 and 12 by voice.
 
-The full log, failures and fixes included, is in [tests/test_log.md](tests/test_log.md).
+The full log, failures and fixes included, is in [tests/test_log.md](tests/test_log.md). The eval set (what to say, expected tools, pass rules) is in [tests/eval_set.md](tests/eval_set.md).
 
 ## Latency and cost
 
