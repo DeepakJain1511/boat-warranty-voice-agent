@@ -13,7 +13,7 @@ A call is **done** when the caller has a replacement number and a pickup slot, o
 | Web call (no login) | https://boat-warranty-agent.vercel.app |
 | Code | https://github.com/DeepakJain1511/boat-warranty-voice-agent |
 | Pitch deck | [deck/boat-warranty-voice-agent.pptx](deck/boat-warranty-voice-agent.pptx) |
-| 60-second recording | Recorded; link to be added |
+| 60-second recording | https://drive.google.com/file/d/1Z5kLSjJaLcvnWUobSByq4IAbGcNS8hLc/view?usp=sharing |
 
 ## Call flow
 
