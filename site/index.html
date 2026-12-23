@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warranty replacement voice agent (student project)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 140px; }
+  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
+  .note { border: 1px solid #8886; border-radius: 8px; padding: 10px 14px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { border-bottom: 1px solid #8884; text-align: left; padding: 7px 10px 7px 0; vertical-align: top; }
+  footer { margin-top: 28px; font-size: .85rem; opacity: .75; }
+</style>
+</head>
+<body>
+<h1>boAt warranty replacement voice agent</h1>
+<p>Talk to Riya: the agent verifies you, checks the warranty and books a free replacement pickup, in English or Hindi.</p>
+<p class="note">Press the call button at the bottom of the page and <strong>allow the microphone when asked</strong>.
+The sandbox date is Wednesday, 23 December 2026.</p>
+
+<h2>Try these</h2>
+<div class="scroll">
+<table>
+  <tr><th>Say this phone and pincode</th><th>Then say</th><th>What it shows</th></tr>
+  <tr><td>9200000301, 560102</td><td>My Airdopes have no sound. Pick a slot on 24 December.</td><td>Full booking</td></tr>
+  <tr><td>9200000301, 110001</td><td>(wrong pincode)</td><td>No details shared</td></tr>
+  <tr><td>9200000301, 560102</td><td>My Stone speaker does not charge.</td><td>Warranty expired</td></tr>
+  <tr><td>9200000302, 400053</td><td>My headphones got wet.</td><td>Not covered</td></tr>
+  <tr><td>9200000303, 110017</td><td>Where is my smartwatch?</td><td>Order status</td></tr>
+  <tr><td>9200000304, 500081</td><td>My Airdopes 161 have no sound.</td><td>Replacement already open</td></tr>
+  <tr><td>9200000305, 799001</td><td>My neckband will not pair.</td><td>No pickup at pincode</td></tr>
+  <tr><td>9200000301, 560102</td><td>I want a refund.</td><td>Ticket and specialist callback</td></tr>
+  <tr><td>9200000450, 560001</td><td>Any question about the order.</td><td>Slow API (about 4.5 s)</td></tr>
+  <tr><td>9200000500, 560102</td><td>(verification fails)</td><td>Server error handling</td></tr>
+</table>
+</div>
+
+<footer>Student project with mock data. Not affiliated with or endorsed by boAt.</footer>
+
+<!-- widget:start -->
+<bolna-widget agent-id="856bfc9a-37a0-497b-be43-fc7fc2f4492f" public-key="pk_c5c09f581eb3726503ee70f87d603715" variant="pill" heading="Talk to Riya" subheading="Warranty help, English or Hindi"></bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+<!-- widget:end -->
+</body>
+</html>
