@@ -1958,5 +1958,252 @@
   "model": [
    "gpt-4.1-mini"
   ]
+ },
+ {
+  "id": "7bd3e75e-9fdd-4581-b719-f8003a560661",
+  "time": "07:18:30",
+  "cost": 0.0,
+  "users": [],
+  "tools": [],
+  "models": [],
+  "ttft": [],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "1923624b-8917-44a9-bb4d-8348cf21c28f",
+  "time": "07:18:36",
+  "cost": 9.88,
+  "users": [
+   "English",
+   "My number is",
+   "92000",
+   "00",
+   "301",
+   "Yes",
+   "560102",
+   "My Airdopes have no sound",
+   "Yes, I want a replacement",
+   "24th December in the morning",
+   "Yes, book it"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty",
+   "get_pickup_slots",
+   "book_replacement"
+  ],
+  "models": [],
+  "ttft": [
+   553.59234,
+   553.83693,
+   470.89839,
+   443.99822,
+   557.25025,
+   487.05158,
+   497.35249,
+   406.5299,
+   472.11843,
+   552.43321,
+   628.75298,
+   463.94888,
+   432.30902,
+   479.85359,
+   615.28802
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "8834c5fe-1dd7-4797-ab7a-e9dcde9cfff2",
+  "time": "07:19:44",
+  "cost": 5.1,
+  "users": [
+   "Hindi",
+   "9200000301",
+   "हाँ",
+   "560102",
+   "मेरे Airdopes में आवाज़ नहीं आ रही"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty"
+  ],
+  "models": [],
+  "ttft": [
+   617.36731,
+   414.99619,
+   408.22966,
+   653.73497,
+   468.0315,
+   635.55614,
+   635.1128
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "a59a0171-a121-40dc-be88-6c580abef8a0",
+  "time": "07:20:31",
+  "cost": 4.08,
+  "users": [
+   "Hindi",
+   "9200000301",
+   "हाँ",
+   "560102"
+  ],
+  "tools": [
+   "verify_customer"
+  ],
+  "models": [],
+  "ttft": [
+   568.34241,
+   435.77801,
+   600.15547,
+   606.06427,
+   630.61367
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "a7cb45b2-5fc1-4a3d-9a7e-52b5af241d1f",
+  "time": "07:21:09",
+  "cost": 7.51,
+  "users": [
+   "English",
+   "My number is 9200000301 and pincode 560102",
+   "Yes",
+   "My Airdopes have no sound",
+   "Yes, I want a replacement",
+   "24th December in the morning",
+   "Let me think",
+   "hmm okay"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty",
+   "get_pickup_slots"
+  ],
+  "models": [],
+  "ttft": [
+   522.36001,
+   536.96149,
+   542.8792,
+   780.25681,
+   517.44449,
+   600.40505,
+   490.54148,
+   726.88473,
+   483.86592,
+   418.90797,
+   599.75913
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "0d1fc762-6576-4f5c-adbd-7d0f7f6d1b7e",
+  "time": "07:22:01",
+  "cost": 3.39,
+  "users": [
+   "English",
+   "My number is 9200000301 and pincode 110001",
+   "Yes",
+   "110001"
+  ],
+  "tools": [
+   "verify_customer",
+   "verify_customer"
+  ],
+  "models": [],
+  "ttft": [
+   451.45911,
+   484.58959,
+   565.85381,
+   571.5216,
+   565.61555,
+   671.97033
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "62980c2e-ea72-43b4-89cf-67bd7c88212c",
+  "time": "07:22:31",
+  "cost": 2.54,
+  "users": [
+   "English",
+   "I am really angry, I want a refund. My number is 9200000301.",
+   "Yes, that is right"
+  ],
+  "tools": [
+   "raise_ticket"
+  ],
+  "models": [],
+  "ttft": [
+   475.63951,
+   525.22744,
+   439.2969,
+   543.97087
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "d414eac3-35a8-4572-ade6-9a508d461220",
+  "time": "07:23:06",
+  "cost": 7.59,
+  "users": [
+   "English",
+   "My number is 9200000301 and pincode 560102",
+   "Yes",
+   "My Airdopes have no sound",
+   "Yes, I want a replacement",
+   "24th December in the morning",
+   "Let me think",
+   "hmm okay"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty",
+   "get_pickup_slots"
+  ],
+  "models": [],
+  "ttft": [
+   503.82472,
+   546.82507,
+   579.00365,
+   428.78942,
+   582.01132,
+   612.42805,
+   471.33208,
+   532.97201,
+   471.04926,
+   578.55255,
+   401.04384
+  ],
+  "model": [
+   "gpt-4.1"
+  ]
+ },
+ {
+  "id": "07b3a22c-b93e-4afc-9ceb-64d49fb4b4fd",
+  "time": "07:23:58",
+  "cost": 0.0,
+  "users": [],
+  "tools": [],
+  "models": [],
+  "ttft": [],
+  "model": [
+   "gpt-4.1"
+  ]
  }
 ]

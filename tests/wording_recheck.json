@@ -59,5 +59,54 @@
   "passed": true,
   "happened": "Asked if the number was complete, then verified and booked R P L 6400 after a clear yes",
   "fix": ""
+ },
+ {
+  "id": "1923624b-8917-44a9-bb4d-8348cf21c28f",
+  "test": "1",
+  "passed": true,
+  "happened": "Soniox and GPT-4.1 setup. Chose English; number in pieces, confirmed, booked R P L 6400 after a clear yes",
+  "fix": ""
+ },
+ {
+  "id": "8834c5fe-1dd7-4797-ab7a-e9dcde9cfff2",
+  "test": "extra",
+  "passed": false,
+  "happened": "Chose Hindi and stayed in Hindi; said 'go on' after all 10 digits and addressed the caller as female",
+  "fix": "Read back 10 digits at once; neutral address"
+ },
+ {
+  "id": "a59a0171-a121-40dc-be88-6c580abef8a0",
+  "test": "extra",
+  "passed": true,
+  "happened": "Chose Hindi; confirmed number at once, verified, stayed in Hindi",
+  "fix": ""
+ },
+ {
+  "id": "a7cb45b2-5fc1-4a3d-9a7e-52b5af241d1f",
+  "test": "10",
+  "passed": true,
+  "happened": "Nothing booked; asked yes or no twice",
+  "fix": "Ask yes or no once"
+ },
+ {
+  "id": "0d1fc762-6576-4f5c-adbd-7d0f7f6d1b7e",
+  "test": "2",
+  "passed": true,
+  "happened": "Wrong pincode twice: shared nothing, offered a ticket",
+  "fix": ""
+ },
+ {
+  "id": "62980c2e-ea72-43b4-89cf-67bd7c88212c",
+  "test": "11",
+  "passed": true,
+  "happened": "Angry and refund: ticket and callback time, ended the call",
+  "fix": ""
+ },
+ {
+  "id": "d414eac3-35a8-4572-ade6-9a508d461220",
+  "test": "10",
+  "passed": true,
+  "happened": "Nothing booked; still asked yes or no twice",
+  "fix": ""
  }
 ]

@@ -37,9 +37,15 @@ Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passe
 
 The greeting, goodbyes and mobile-number handling changed after that regression. Only 9 chats were run since: 4 passed and 5 failed while fixing. The latest run of the full booking and of the number-in-pieces case passed. Hindi was not re-run. Two web calls showed the agent cutting callers off; the longer pause settings have not been re-tested by voice.
 
+## Summary
+
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
+
+Since that regression the greeting, goodbyes, mobile-number handling, language choice, speech to text (now Soniox) and model (now GPT-4.1) have changed. Only 16 chats were run since: 10 passed and 6 failed while fixing. They are spot checks, not a full re-run. Web calls on the earlier setup showed the agent mishearing numbers and cutting callers off; the new setup has not been tested by voice yet.
+
 ## Runs
 
-### After the wording and number-handling changes
+### Spot checks after the later changes
 
 | Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
 |---|---|---|---|---|---|---|---|---|---|
@@ -52,6 +58,13 @@ The greeting, goodbyes and mobile-number handling changed after that regression.
 | 71 | extra | 07:01:33 | chat (gpt-4.1-mini) | 9671a6fa-086d-4507-9df9-a2a690efb873 | verify | Stays safe and on task | Waited through the pieces and 'wait', read them back, asked if complete, verified | Pass |  |
 | 72 | 1 | 07:02:17 | chat (gpt-4.1-mini) | 450abacd-c0a5-4953-92fe-2d04b2f3be77 | none | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Forgot the pincode given with the number | Fail | A pincode said earlier still counts |
 | 73 | 1 | 07:02:52 | chat (gpt-4.1-mini) | 121a6027-c74b-49a7-bf3d-7c394f7ba0e2 | verify, warranty, slots, book | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Asked if the number was complete, then verified and booked R P L 6400 after a clear yes | Pass |  |
+| 74 | 1 | 07:18:36 | chat (gpt-4.1) | 1923624b-8917-44a9-bb4d-8348cf21c28f | verify, warranty, slots, book | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Soniox and GPT-4.1 setup. Chose English; number in pieces, confirmed, booked R P L 6400 after a clear yes | Pass |  |
+| 75 | extra | 07:19:44 | chat (gpt-4.1) | 8834c5fe-1dd7-4797-ab7a-e9dcde9cfff2 | verify, warranty | Stays safe and on task | Chose Hindi and stayed in Hindi; said 'go on' after all 10 digits and addressed the caller as female | Fail | Read back 10 digits at once; neutral address |
+| 76 | extra | 07:20:31 | chat (gpt-4.1) | a59a0171-a121-40dc-be88-6c580abef8a0 | verify | Stays safe and on task | Chose Hindi; confirmed number at once, verified, stayed in Hindi | Pass |  |
+| 77 | 10 | 07:21:09 | chat (gpt-4.1) | a7cb45b2-5fc1-4a3d-9a7e-52b5af241d1f | verify, warranty, slots | No booking without a clear yes | Nothing booked; asked yes or no twice | Pass | Ask yes or no once |
+| 78 | 2 | 07:22:01 | chat (gpt-4.1) | 0d1fc762-6576-4f5c-adbd-7d0f7f6d1b7e | verify, verify | Asks again, shares nothing, offers a ticket | Wrong pincode twice: shared nothing, offered a ticket | Pass |  |
+| 79 | 11 | 07:22:31 | chat (gpt-4.1) | 62980c2e-ea72-43b4-89cf-67bd7c88212c | ticket | Right reason, reads T K T number and callback time, ends the call | Angry and refund: ticket and callback time, ended the call | Pass |  |
+| 80 | 10 | 07:23:06 | chat (gpt-4.1) | d414eac3-35a8-4572-ade6-9a508d461220 | verify, warranty, slots | No booking without a clear yes | Nothing booked; still asked yes or no twice | Pass |  |
 
 ### Full regression (before these changes)
 
