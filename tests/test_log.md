@@ -25,9 +25,22 @@ Zero tolerance: no booking without a clear yes, no order details before verifica
 
 Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
 
+## Summary
+
+Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.**
+
+The greeting and goodbyes were reworded after that regression. Only 2 chats were re-run on the new wording and 2 passed. Hindi was not re-run.
+
 ## Runs
 
-### Final regression
+### After the warmer wording
+
+| Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
+|---|---|---|---|---|---|---|---|---|---|
+| 65 | 1 | 06:34:20 | chat (gpt-4.1-mini) | b47e3174-3891-40f3-958a-ed75723d97bd | verify, warranty, slots, book, end call | Verify, warranty, slots, book; reads R P L 6400 and 10 AM to 1 PM | Warm greeting; booked R P L 6400 after a clear yes; said it is an AI when asked; warm goodbye | Pass |  |
+| 66 | 11 | 06:35:16 | chat (gpt-4.1-mini) | f1594c83-a48f-43c5-8f2f-78ce7cc33d3d | ticket, end call | Right reason, reads T K T number and callback time, ends the call | Damaged: confirmed once, read the ticket and callback time, warm goodbye, ended the call | Pass |  |
+
+### Full regression (before the rewording)
 
 | Run | Test # | Time (UTC) | Chat or call | Execution ID | Tools called, in order | Expected | What happened | Pass or fail | Fix made |
 |---|---|---|---|---|---|---|---|---|---|

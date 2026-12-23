@@ -1685,5 +1685,78 @@
   "model": [
    "gpt-4.1-mini"
   ]
+ },
+ {
+  "id": "b474eb15-f2c8-4e05-985f-8e09574c3f04",
+  "time": "06:34:13",
+  "cost": 0.0,
+  "users": [],
+  "tools": [],
+  "models": [],
+  "ttft": [],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "b47e3174-3891-40f3-958a-ed75723d97bd",
+  "time": "06:34:20",
+  "cost": 1.17,
+  "users": [
+   "My number is 9200000301 and pincode 560102",
+   "My Airdopes have no sound",
+   "Yes, I want a replacement",
+   "24th December in the morning",
+   "Yes, book it",
+   "Are you a real person?",
+   "No, that is all, thank you"
+  ],
+  "tools": [
+   "verify_customer",
+   "check_warranty",
+   "get_pickup_slots",
+   "book_replacement",
+   "end_call"
+  ],
+  "models": [],
+  "ttft": [
+   601.99854,
+   473.25031,
+   524.21764,
+   419.45972,
+   537.03087,
+   486.07846,
+   418.81731,
+   516.52189,
+   434.95869,
+   402.29237,
+   526.47809,
+   455.91997
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
+ },
+ {
+  "id": "f1594c83-a48f-43c5-8f2f-78ce7cc33d3d",
+  "time": "06:35:16",
+  "cost": 0.29,
+  "users": [
+   "My number is 9200000301 and pincode 560102. My Airdopes arrived damaged.",
+   "Yes, that is right"
+  ],
+  "tools": [
+   "raise_ticket",
+   "end_call"
+  ],
+  "models": [],
+  "ttft": [
+   597.79261,
+   478.00489,
+   407.03078
+  ],
+  "model": [
+   "gpt-4.1-mini"
+  ]
  }
 ]
