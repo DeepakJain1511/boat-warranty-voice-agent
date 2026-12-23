@@ -4,17 +4,18 @@
 
 | Measure | Value | Turns | Method |
 |---|---|---|---|
-| Median, voice | Not measured | 0 | Gap timed on a recording; needs spoken web calls |
-| Worst, voice | Not measured | 0 | Same |
+| Median, voice | 1247 ms | 21 | **Component estimate** from Bolna's data for 3 web calls: speech to text + model first token + voice first token |
+| Worst, voice | 2808 ms | 21 | Same |
 | Median, model only | 471 ms | 103 | Model time to first token in Bolna text chat, final regression, with the earlier model (GPT-4.1 mini). Not re-measured on GPT-4.1 |
 | Worst, model only | 1211 ms | 103 | Same |
 
-The model-only figures leave out speech to text, voice synthesis, tool calls and the pause the agent waits before replying (700 ms endpointing plus 900 ms linear delay, raised so callers are not cut off while reading a number), so a spoken reply will be slower.
+The model-only figures leave out speech to text, voice synthesis, tool calls and the pause the agent waits before replying (700 ms endpointing plus 900 ms linear delay, raised so callers are not cut off while reading a number), so a spoken reply will be slower. The voice figures also leave out that pause and tool calls; the gap has not been timed by hand on a recording.
 
 ## Cost per call
 
-- **Measured:** $0.0041 of model cost per text test chat (average Bolna `total_cost`, final regression, earlier model). One voice call on the earlier setup was billed $0.22 for 231 seconds.
-- **Estimate for a voice call:** about $0.28 (about ₹26) for a 3-minute call on the current setup (Soniox, GPT-4.1), from the $0.092 a minute Bolna estimates on the agent page. No call has been billed on this setup yet, and the 3-minute length is an assumption.
+- **Measured:** $0.0041 of model cost per text test chat (average Bolna `total_cost`, final regression, earlier model). 
+- **Measured, voice:** 3 web calls on the current setup cost $0.51 in total for 374 seconds: $0.17 a call on average, about $0.081 a minute.
+- **Used in the business case:** about $0.24 (about ₹23) for a 3-minute call, from the measured rate. The 3-minute length is an assumption; the test calls averaged about 2 minutes.
 
 ## Business case
 
@@ -26,7 +27,7 @@ The model-only figures leave out speech to text, voice synthesis, tool calls and
 | Calls handled per agent hour | 10 | **Estimate**: about 6 minutes per call with wrap-up |
 | Human cost per call | about ₹80 (range ₹50 to ₹118) | Hourly rate divided by 10; ₹80 is a rounded middle value |
 | Share resolved without a human | 70% | **Estimate**; the pilot measures it |
-| Agent cost per call | about ₹26 | **Estimate**: 3 minutes x $0.092, at ₹92.5 a dollar ([Trading Economics](https://tradingeconomics.com/india/currency), 22 December 2026) |
+| Agent cost per call | about ₹23 | **Estimate**: 3 minutes (assumed) x $0.081 measured, at ₹92.5 a dollar ([Trading Economics](https://tradingeconomics.com/india/currency), 22 December 2026) |
 | Setup cost | about ₹3 lakh | **Estimate**: integration with the order system and testing |
 
 Formulas (the agent takes every call, and people still handle the calls it does not resolve):
@@ -34,9 +35,9 @@ Formulas (the agent takes every call, and people still handle the calls it does 
 - Monthly saving = calls x human cost - calls x agent cost - calls not resolved x human cost
 - Payback in months = setup cost / monthly saving
 
-Monthly saving: 57,000 x ₹80 - 57,000 x ₹26 - 17,100 x ₹80 = **about ₹17 lakh** (estimate). Payback: **under 1 month** (estimate).
+Monthly saving: 57,000 x ₹80 - 57,000 x ₹23 - 17,100 x ₹80 = **about ₹19 lakh** (estimate). Payback: **under 1 month** (estimate).
 
-At the range ends for human cost (₹50 and ₹118 a call), the monthly saving is about ₹5 lakh and ₹32 lakh.
+At the range ends for human cost (₹50 and ₹118 a call), the monthly saving is about ₹7 lakh and ₹34 lakh.
 
 ## Pilot
 
