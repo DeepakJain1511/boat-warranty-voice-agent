@@ -9,3 +9,5 @@ __pycache__/
 BUILD.md
 scripts/key_from_pdf.py
 scripts/key_from_clipboard.py
+
+demo/

@@ -13,7 +13,7 @@ A call is **done** when the caller has a replacement number and a pickup slot, o
 | Web call (no login) | https://boat-warranty-agent.vercel.app |
 | Code | https://github.com/DeepakJain1511/boat-warranty-voice-agent |
 | Pitch deck | [deck/boat-warranty-voice-agent.pptx](deck/boat-warranty-voice-agent.pptx) |
-| 60-second recording | Not recorded yet |
+| 60-second recording | Recorded; link to be added |
 
 ## Call flow
 
@@ -72,19 +72,22 @@ Prompts: [English](prompt/system_prompt_en.md), [Hindi](prompt/system_prompt_hi.
 
 ## Test results
 
-Final regression: 13 of 13 tests passed in Bolna text chat; the happy path passed 3 times in a row. **Web-call (voice) tests have not been run.** After that regression the greeting and goodbyes were reworded, and Riya now waits for the whole mobile number and asks if it is complete. Only spot checks were run since (see `tests/test_log.md`). Two web calls showed Riya cutting callers off; the longer pause settings have not been re-tested by voice.
+- **Web calls on the final setup: 3 of 3 passed**: a full booking after a clear yes, an angry caller in Hindi (ticket), and a server error (ticket).
+- Three earlier web calls failed (numbers misheard, callers cut off); speech to text and model were then changed.
+- Text chat: 13 of 13 tests passed, happy path 3 times in a row, on the earlier setup. Only spot checks since.
+- Not done: the happy path 3 times in a row by web call, and tests 2, 10 and 12 by voice.
 
 The full log, failures and fixes included, is in [tests/test_log.md](tests/test_log.md).
 
 ## Latency and cost
 
-Model reply time in text chat: median 471 ms, worst 1211 ms to first token (103 replies). Voice reply time is not measured yet. Those times are from the earlier model. A voice call on the current setup is estimated at about ₹26 for 3 minutes. Details and business case: [docs/one_page_note.md](docs/one_page_note.md).
+Voice reply time: median 1.2 s, worst 2.8 s over 21 replies in 3 web calls (component estimate: speech to text + model + voice; leaves out the pause before replying and tool calls; not timed against the recording). Measured cost: $0.081 a minute, about ₹23 for a 3-minute call. Details and business case: [docs/one_page_note.md](docs/one_page_note.md).
 
 ## Known limits
 
 - Mock data only; the sandbox date is fixed at 23 December 2026.
 - No live transfer to a human. The assignment asks for one; here the agent raises a ticket, reads the callback time and ends the call.
-- Testing was in Bolna text chat only. Speech recognition, accents, noise, interruptions and voice latency are untested.
+- Voice testing is light: a few web calls. Accents, noisy lines and interruptions are not tested systematically.
 - LLM: `gpt-4.1`. Speech to text: Soniox `stt-rt-v6`, which ends a turn when the sentence sounds finished. The call opens by asking "English or Hindi?" and changes language only if the caller asks. The 13-test regression ran on the earlier setup (`gpt-4.1-mini`, Sarvam); only spot checks were run since.
 - A caller who is angry, asks for a person, or reports damage, a wrong item or a refund can get a ticket with the mobile number alone, without pincode verification. No order details are read out on that path.
 - After "let me think" or "hmm", the agent can repeat "yes or no?" instead of ending. It books nothing.
